@@ -15,7 +15,7 @@
 
 ## 01 · 组织治理中心（P0）
 
-- [ ] **GOV-01** 建立组织级核心规则、工程、安全、交付与例外管理规范。
+- [x] **GOV-01** 建立组织级核心规则、工程、安全、交付与例外管理规范。（Owner 已验收，[PR #6](https://github.com/openUrain/.github/pull/6)）
 - [ ] **GOV-02** 汇总 Zibblu、Stratide、OpenHE 阶段 A 审计；统一 A 可执行约束 / B 必要上下文 / C 按需知识 / D 冗余分类，语义去重并保留来源。参考 [Zibblu #173](https://github.com/openUrain/Zibblu/pull/173)、[OpenHE #11](https://github.com/openUrain/OpenHE/pull/11)；私有项目审计在对应仓库内追踪。
 - [ ] **GOV-03** 建立规则版本锁、本地生成快照、短 AGENTS.md 入口及按任务加载机制；同步采用 PR，不依赖实时读取远程 main，不直接编辑生成文件。
 - [ ] **GOV-04** 集中维护公共 Skills 的上游版本、许可及适用边界；逐步统一 PR/Issue 模板和可复用 CI，明确实际合并门禁与平台权限限制。
