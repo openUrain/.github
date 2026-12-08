@@ -16,6 +16,8 @@ The founding rule survives unchanged: **the advisor never edits source code.** I
 
 ### Dispatch
 
+Before dispatching, record the full commit ID of the exact start revision (`git rev-parse HEAD` for a worktree based on the current HEAD) as the trusted baseline. Ensure the isolated worktree starts at that revision before the executor edits; if the host cannot establish its initial revision, do not dispatch. Keep the baseline in the advisor's task context, not a new repository file.
+
 Spawn **one** `general-purpose` subagent with `isolation: "worktree"`. Executor model: default `sonnet`; use what the user named if they named one (`execute 003 haiku`).
 
 The subagent prompt must contain:
@@ -52,8 +54,8 @@ Note on fresh worktrees: they share git history but not `node_modules` or build 
 Review like a tech lead reviewing a PR against the spec — never fix anything yourself:
 
 1. **Re-run every done criterion** in the worktree. Don't trust the executor's report — verify.
-2. **Scope compliance**: `git -C <worktree> diff --stat` against the plan's in-scope list. Any file outside scope fails review, full stop.
-3. **Read the full diff.** Judge it against "Why this matters" (does it solve the actual problem?) and the repo conventions named in the plan (does it look like the rest of the codebase?).
+2. **Scope compliance**: After the verification commands, resolve the executor worktree's final HEAD with `git -C <worktree> rev-parse HEAD`. Require `git -C <worktree> merge-base --is-ancestor <baseline> <final-head>` to succeed and `git -C <worktree> status --porcelain --untracked-files=all` to be empty; otherwise fail review rather than silently ignoring unexpected history or uncommitted changes. Compare `git -C <worktree> diff --no-renames --name-only <baseline> <final-head> --` against the plan's in-scope list (both sides of a rename must be in scope). Use the full committed range, not a working-tree-only diff. Any file outside scope fails review, full stop. If any command fails, do not approve on incomplete evidence.
+3. **Read the full diff** using `git -C <worktree> diff <baseline> <final-head> --`. Judge it against "Why this matters" (does it solve the actual problem?) and the repo conventions named in the plan (does it look like the rest of the codebase?).
 4. **Audit the new tests.** Executors game criteria — a test that asserts nothing meaningful passes `pnpm test` and proves nothing. Read what the tests assert.
 
 ### Verdict
