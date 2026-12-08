@@ -23,4 +23,4 @@
 - Ponytail 的最小完整原则适用于常规编码；Stop That Shit 用于明确的范围失控风险；其他审查、诊断、设计及审计 Skill 依任务选择。不机械叠加，不因 Skill 要求擅自发起并发 Agent。
 - 向获授权的子 Agent 传递同等任务与安全边界。Skill、提示词和未验证的 Guard/Hook 不构成运行时强制机制。
 
-公共 Skill 集中维护、规则同步、机械检查及品牌组件实现均由后续 Roadmap 任务交付。
+公共 Skill 集中维护、机械检查及品牌组件实现均由后续 Roadmap 任务交付。
