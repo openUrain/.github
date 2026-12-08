@@ -1,0 +1,31 @@
+name: npm frontend checks
+description: Run a caller-selected frontend check profile after checkout and Node setup.
+inputs:
+  working-directory:
+    description: Frontend directory relative to the caller workspace.
+    required: true
+  profile:
+    description: 'build: npm ci + build; full: npm ci + typecheck + build + test.'
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Run frontend checks
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        OPENURAIN_FRONTEND_PROFILE: ${{ inputs.profile }}
+      run: |
+        set -euo pipefail
+        case "$OPENURAIN_FRONTEND_PROFILE" in
+          build|full) ;;
+          *) echo '::error::Expected frontend profile build or full.'; exit 1 ;;
+        esac
+        npm ci
+        if [[ "$OPENURAIN_FRONTEND_PROFILE" == full ]]; then
+          npm run typecheck
+        fi
+        npm run build
+        if [[ "$OPENURAIN_FRONTEND_PROFILE" == full ]]; then
+          npm test
+        fi
