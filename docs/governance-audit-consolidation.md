@@ -41,7 +41,7 @@ Z = Zibblu 原审计 ID；H = OpenHE 原审计 ID 或来源段落（ROOT 后的�
 | G-010 | 高风险操作、目标身份、不可逆影响、恢复与未知结果 | A+B | Z AG-013、OPS-004；H ROOT-59-*、安全边界；S 风险、恢复 | SECURITY / ENGINEERING；产品定义专项门禁，公共层仅定义原则 |
 | G-011 | 接口、数据语义、依赖、必要文档与许可证 | B | Z AG-013/017、OPS-005、GAP-05；H 协议/硬件与路线图、ROOT-13-*；S 文档维护、契约 | ENGINEERING / SECURITY；具体协议、许可事实与 ADR 不集中复制 |
 | G-012 | 面向用户的精简 UI、真实状态及无障碍，显著变化先预览 | B+C | Z AG-022、UI-007/009；H ROOT-121-*、UI 段；S 界面规范 | ENGINEERING；DES-01~03 定义正式视觉规范，验收保持产品交互契约 |
-| G-013 | Stitch / Always UI 工作流，授权与必要 references | B+C | Z UI-001/002、SK-001；H UI 工作流段；S UI 工作流 | ENGINEERING / SECURITY；GOV-04 管固定 Skill 版本，DES 定义 tokens |
+| G-013 | UI 工作流（历史审计为 Stitch / Always UI；Owner 现选 Impeccable），授权与必要 references | B+C | Z UI-001/002、SK-001；H UI 工作流段；S UI 工作流 | ENGINEERING / SECURITY；GOV-04 管固定 Skill 版本，DES 定义 tokens |
 | G-014 | 常规编码最小完整原则、按需 Skills 与子 Agent 授权 | B+C | Z AG-016/020、SK-002~007；H PONY-*、STOP-*、通用技能段；S 按需 UI 与工程 | ENGINEERING；GOV-04 维护公共 Skills，不假设每个宿主均支持 Guard |
 | G-015 | 公共 Skill 来源、许可、版本与宿主适配 | A+C | Z SK-008、GAP-07/08/10；H UI/通用技能段、阶段 B；S UI 工作流 | ENGINEERING；GOV-04 校验实际引用、固定版本和许可，不自动更新上游 |
 | G-016 | 文档单一事实源，去除无效入口与陈旧重复 | D+B | Z AG-015、UI-003、GAP-07~10；H ROOT-13-7/21-1/112-1、阶段 B；S 文档冲突与漂移 | EXCEPTIONS / ENGINEERING；GOV-05 核实后删减，不全量重写历史 |
