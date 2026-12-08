@@ -18,7 +18,7 @@
 - [x] **GOV-01** 建立组织级核心规则、工程、安全、交付与例外管理规范。（Owner 已验收，[PR #6](https://github.com/openUrain/.github/pull/6)）
 - [x] **GOV-02** 汇总 Zibblu、Stratide、OpenHE 阶段 A 审计；统一 A 可执行约束 / B 必要上下文 / C 按需知识 / D 冗余分类，语义去重并保留来源。参考 [Zibblu #173](https://github.com/openUrain/Zibblu/pull/173)、[OpenHE #11](https://github.com/openUrain/OpenHE/pull/11)；私有项目审计在对应仓库内追踪。（Owner 已验收，[PR #8](https://github.com/openUrain/.github/pull/8)）
 - [ ] **GOV-03** 建立一次性 AGENTS.md 接入入口；每次新任务直接读取中央 main 的 CORE 与按需规范，无需获取或记录治理 SHA、锁文件、规则快照及逐产品同步 PR。（中央 #13 及三产品入口 PR 已合并，真实 Agent 新任务加载待验证。）
-- [ ] **GOV-04** 集中维护公共 Skills 的上游版本、许可及适用边界；逐步统一 PR/Issue 模板和可复用 CI，明确实际合并门禁与平台权限限制。
+- [ ] **GOV-04** 集中维护公共 Skills 的上游版本、许可及适用边界；逐步统一 PR/Issue 模板和可复用 CI，明确实际合并门禁与平台权限限制。（A/B 已合并 [PR #15](https://github.com/openUrain/.github/pull/15)；C [公共 CI 复用](docs/ci-reuse.md)；D 产品接入与实际验收待完成。）
 - [ ] **GOV-05** 先迁移关键约束到代码、测试和 CI，再精简项目文档；采用正例与失败反证验证，保留各产品安全不变量和授权规则。
 - [ ] **GOV-06** 同代码、同门禁、同模型配置进行新旧文档对照评估；真实记录验收率、违规、返工和可获得的 token/耗时，未经实测不宣称收益。
 
