@@ -1,0 +1,8 @@
+{
+  "name": "openUrain 私有仓库验证",
+  "description": "只用于已批准的私有仓库。可复用 Linux 和 Windows 验证任务，需先填写仓库与身份绑定、提供项目检查脚本并经审查。",
+  "iconName": "octicon shield-check",
+  "categories": [
+    "Continuous integration"
+  ]
+}

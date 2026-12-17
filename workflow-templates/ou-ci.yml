@@ -1,0 +1,68 @@
+# 按 governance/CI_RUNNERS.md 绑定受信私有仓库、发起人、分支及调用路径。
+# 先在目标仓库保存为 .github/workflows/ou-ci.yml，再用完整提交 SHA 调用。
+name: Restricted private validation
+
+on:
+  workflow_call:
+    inputs:
+      execution:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  local:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.private && !github.event.repository.fork &&
+      github.repository == 'openUrain/REPLACE_REPOSITORY' &&
+      github.repository_id == 'REPLACE_REPOSITORY_ID' &&
+      github.actor_id == 'REPLACE_ACTOR_ID' &&
+      github.triggering_actor == 'REPLACE_ACTOR' &&
+      github.ref == 'refs/heads/main' &&
+      github.workflow_ref == format('openUrain/REPLACE_REPOSITORY/.github/workflows/ci.yml@{0}', github.ref) &&
+      inputs.execution == github.event.inputs.execution &&
+      contains(fromJSON('["local-linux","local-windows","local-both"]'), inputs.execution)
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(inputs.execution == 'local-linux' && '["linux"]' || inputs.execution == 'local-windows' && '["windows"]' || '["linux","windows"]') }}
+    runs-on:
+      group: openurain-local
+      labels: [self-hosted, '${{ matrix.platform }}', x64, openurain-local]
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Verify the approved worker before checkout
+        shell: bash
+        env:
+          ENVIRONMENT: ${{ runner.environment }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          test "$ENVIRONMENT" = self-hosted
+          test "$RUNNER_ARCH" = X64
+          test "${RUNNER_OS,,}" = "$PLATFORM"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "${OU_CI_APPROVED_SHA:-}" = "$GITHUB_SHA"
+      - name: Check out the reviewed commit
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.sha }}
+          clean: true
+          persist-credentials: false
+      - name: Run the versioned project checks
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          case "$PLATFORM" in
+            linux) bash -euo pipefail .github/ci/verify-linux.sh ;;
+            windows) bash -euo pipefail .github/ci/verify-windows.sh ;;
+            *) exit 1 ;;
+          esac
