@@ -18,6 +18,7 @@
 | 编码、重构、架构、UI、文档、Skills | [ENGINEERING](ENGINEERING.md) |
 | 凭据、权限、数据外发、付费、生产或高风险操作 | [SECURITY](SECURITY.md) |
 | 测试、提交、PR、审查、验收、汇报 | [DELIVERY](DELIVERY.md) |
+| 自托管构建、Runner 准入及版本更新 | [CI_RUNNERS](CI_RUNNERS.md) |
 | 规则冲突、例外及权限边界 | [EXCEPTIONS](EXCEPTIONS.md) |
 
 ## 生效与优先级
