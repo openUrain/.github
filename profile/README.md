@@ -73,7 +73,7 @@
 
 ## 一起参与
 
-欢迎在对应项目的 Issue 分享真实使用需求、反馈可复现的问题，或通过 Pull Request 改进代码与文档。参与贡献前请先阅读项目 README 与协作规范（`AGENTS.md`）。
+欢迎在对应项目的 Issue 分享真实使用需求、反馈可复现的问题，或通过 Pull Request 改进代码与文档。参与贡献前请先阅读项目 README 与[组织协作原则](https://github.com/openUrain/.github/blob/main/governance/CORE.md)。
 
 - [反馈 Zibblu 问题与建议](https://github.com/openUrain/Zibblu/issues)
 - [浏览 openUrain 组织仓库](https://github.com/orgs/openUrain/repositories)
