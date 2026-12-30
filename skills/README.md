@@ -1,6 +1,6 @@
 # openUrain 公共 Skills
 
-按任务读取对应 Skill 和必需 references，不预载整个目录。公共方法在此集中维护。产品现有已批准本地 Skill 与专属契约继续适用，待各产品接入与验证后再移除重复正文（GOV-05）。远程读取不等于宿主原生发现、脚本、Hook、Guard、MCP 或子 Agent 已安装/生效。
+按任务读取对应 Skill 和必需 references，不预载整个目录。公共方法在此集中维护。按需使用产品已安装的 Skill；不复制中央规则。远程读取不等于宿主原生发现、脚本、Hook、Guard、MCP 或子 Agent 已安装/生效。
 
 | Skill | 场景 | 上游 / 许可证 | 来源版本 |
 | --- | --- | --- | --- |
@@ -17,9 +17,9 @@
 
 ## 适用边界
 
-- CORE、SECURITY、DELIVERY、产品契约与 Owner 授权优先。Ponytail 汇报格式与原生控件建议不得覆盖现行契约。
+- 组织 CORE、产品实际安全边界与 Owner 授权优先。Ponytail 汇报格式与原生控件建议不得覆盖现行契约。
 - Stop That Shit 未验证 Guard 时仅作指导，不假设宿主命令或 Hook 可用。
-- Impeccable 是 Owner 选定的新统一 UI Skill；先读产品规范、Token 与所需官方 references。Stitch 负责重大 UI 原型，仍受服务、费用与外发授权约束。现有产品的 Always UI 引用在专项接入 PR 中替换，迁移前不叠加两套设计规则或删除产品安全限制。
+- Impeccable 是 Owner 选定的新统一 UI Skill；先看实际页面、Token 与所需官方 references。Stitch 负责重大 UI 原型，仍受服务、费用与外发授权约束。不叠加两套设计方法，不放宽产品安全边界。
 - Matt Pocock Skill 中失效 setup 指令、缺失目录/术语、自动并发要求不作为强制操作；按实际项目和授权审查，不删真实安全测试。诊断脚本是模板，不自动执行；适配实际 shell，脱敏敏感记录。
 - Improve 保持只读审计角色，不擅自发布 Issue、写代码、并发或执行脚本。获准的审计报告按任务和现行规则交付。
 - 远程纯文档可直接读取；原生 Skill 调用、脚本、Guard、MCP 只使用实际安装且获批准的能力。缺失时按项目规则回退并披露，不新建同步器。
